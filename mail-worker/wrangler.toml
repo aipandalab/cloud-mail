@@ -28,6 +28,24 @@ name = "forward"		# Forward in-app mail to other verified addresses; not limited
 [ai]
 binding = "ai"
 
+[[d1_databases]]
+binding = "db"
+database_id = "e9cbbe57-bbe6-4350-90e4-af5dfb74b760"
+
+[[kv_namespaces]]
+binding = "kv"
+id = "0062cc19a821431faffab85b691e24ad"
+
+[[r2_buckets]]
+binding = "r2"
+bucket_name = "mail"
+
+[[unsafe.bindings]]
+name = "ws"
+type = "durable_object_namespace"
+class_name = "MailHub"
+namespace_id = "31841329b9ee46edbe608de11cea9b68"
+
 [assets]
 binding = "assets"		# Assets binding name; do not change
 directory = "./dist"	# Built Vue assets directory, default dist
@@ -44,7 +62,6 @@ class_name = "MailHub"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["MailHub"]
-
 
 [vars]
 #ai_model = ""			# AI model; defaults to @cf/meta/llama-3.1-8b-instruct-fast
